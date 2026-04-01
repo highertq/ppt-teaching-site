@@ -26,3 +26,16 @@ export default async function handler(req, res) {
 
   return res.json({ success: true, message: '激活成功！', code: codeData });
 }
+
+async function updateStats() {
+  const allCodes = await kv.smembers('codes:list');
+  let total = allCodes.length, activated = 0, revenue = 0;
+  for (const c of allCodes) {
+    const d = await kv.get(`codes:${c}`);
+    if (d) {
+      if (d.devices && d.devices.length > 0) activated++;
+      revenue += (d.devices && d.devices.length > 0 ? d.price || 0 : 0);
+    }
+  }
+  await kv.set('codes:stats', { total, activated, revenue });
+}
