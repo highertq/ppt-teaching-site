@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - AI赋能教学大师课</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+    .admin-header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 24px; border-bottom: 1px solid rgba(255,215,0,0.2); }
+    .admin-header h1 { color: #FFD700; font-size: 24px; }
+    .admin-header p { color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 4px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+    /* 登录面板 */
+    .login-panel { max-width: 400px; margin: 80px auto; background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid rgba(255,215,0,0.2); border-radius: 16px; padding: 40px; text-align: center; }
+    .login-panel h2 { color: #FFD700; margin-bottom: 24px; }
+    .login-panel input { width: 100%; padding: 14px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,215,0,0.3); border-radius: 12px; color: #fff; font-size: 16px; outline: none; margin-bottom: 16px; }
+    .login-panel input:focus { border-color: #FFD700; }
+    .login-panel button { width: 100%; padding: 14px; background: linear-gradient(135deg, #FFD700, #FFA500); color: #0f172a; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .login-error { color: #ef4444; font-size: 14px; margin-bottom: 12px; display: none; }
+
+    /* 统计卡片 */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; }
+    .stat-card .label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+    .stat-card .value { font-size: 32px; font-weight: 700; color: #FFD700; }
+    .stat-card .sub { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+
+    /* 操作面板 */
+    .panel { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .panel h2 { font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+    .form-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .form-row label { font-size: 14px; color: rgba(255,255,255,0.6); white-space: nowrap; }
+    .form-row input { padding: 10px 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; color: #fff; font-size: 15px; outline: none; }
+    .form-row input:focus { border-color: #FFD700; }
+    .form-row input[type="number"] { width: 90px; text-align: center; }
+    .form-row input[type="text"] { width: 200px; }
+
+    .btn { padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: linear-gradient(135deg, #FFD700, #FFA500); color: #0f172a; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,215,0,0.3); }
+    .btn-danger { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .btn-sm { padding: 6px 14px; font-size: 12px; }
+
+    .new-codes-area { margin-top: 16px; padding: 16px; background: rgba(255,215,0,0.05); border: 1px dashed rgba(255,215,0,0.3); border-radius: 8px; display: none; }
+    .new-codes-area textarea { width: 100%; height: 100px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; color: #FFD700; font-size: 16px; font-weight: 600; padding: 12px; resize: vertical; font-family: 'Courier New', monospace; letter-spacing: 2px; }
+    .new-codes-area .copy-row { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* 搜索 */
+    .search-bar { margin-bottom: 16px; }
+    .search-bar input { width: 100%; max-width: 360px; padding: 10px 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+    .search-bar input:focus { border-color: #FFD700; }
+
+    /* 激活码表格 */
+    .table-wrap { overflow-x: auto; }
+    .codes-table { width: 100%; border-collapse: collapse; }
+    .codes-table th, .codes-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+    .codes-table th { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+    .codes-table tr:hover { background: rgba(255,255,255,0.02); }
+    .code-text { font-family: 'Courier New', monospace; font-weight: 600; color: #FFD700; letter-spacing: 1px; font-size: 13px; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge-active { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .badge-unused { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+    .badge-revoked { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+    /* 价格分组 */
+    .price-groups { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+    .price-tag { padding: 8px 16px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; text-align: center; min-width: 120px; }
+    .price-tag .amt { font-size: 20px; font-weight: 700; color: #FFD700; }
+    .price-tag .cnt { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 24px; background: #22c55e; color: #fff; border-radius: 8px; font-weight: 600; z-index: 9999; display: none; animation: toastIn 0.3s ease; }
+    @keyframes toastIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .empty-state { text-align: center; padding: 40px; color: rgba(255,255,255,0.3); }
+  </style>
+</head>
+<body>
+
+<!-- 登录面板 -->
+<div id="loginPanel" class="login-panel">
+  <h2>🔐 管理后台登录</h2>
+  <div id="loginError" class="login-error">密码错误</div>
+  <input type="password" id="adminPassword" placeholder="请输入管理密码" onkeydown="if(event.key==='Enter')doLogin()">
+  <button onclick="doLogin()">进入后台</button>
+</div>
+
+<!-- 管理主界面 -->
+<div id="adminMain" style="display:none;">
+  <header class="admin-header">
+    <h1>🛠️ 管理后台</h1>
+    <p>AI赋能教学大师课 · 激活码管理系统</p>
+  </header>
+
+  <div class="container">
+    <!-- 统计 -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">📊 总激活码</div><div class="value" id="statTotal">0</div></div>
+      <div class="stat-card"><div class="label">✅ 已激活</div><div class="value" id="statUsed">0</div><div class="sub" id="statUsedPct"></div></div>
+      <div class="stat-card"><div class="label">💰 总收入</div><div class="value" id="statRevenue">¥0</div></div>
+      <div class="stat-card"><div class="label">📅 今日收入</div><div class="value" id="statTodayRevenue">¥0</div><div class="sub" id="statTodayCount"></div></div>
+    </div>
+
+    <!-- 生成激活码 -->
+    <div class="panel">
+      <h2>🔑 生成激活码</h2>
+      <div class="form-row">
+        <label>数量：</label>
+        <input type="number" id="genCount" value="5" min="1" max="100">
+        <label>单价(¥)：</label>
+        <input type="number" id="genPrice" value="99" min="0">
+        <label>备注：</label>
+        <input type="text" id="genNote" placeholder="如：张老师-微信">
+        <button class="btn btn-primary" onclick="generateCodes()">🎲 生成</button>
+      </div>
+      <div id="newCodesArea" class="new-codes-area">
+        <textarea id="newCodesText" readonly></textarea>
+        <div class="copy-row">
+          <button class="btn btn-primary btn-sm" onclick="copyCodes()">📋 复制全部</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('newCodesArea').style.display='none'">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 激活码列表 -->
+    <div class="panel">
+      <h2>📋 激活码列表
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-sm btn-ghost" onclick="loadCodes()">🔄 刷新</button>
+        </div>
+      </h2>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 搜索激活码或备注..." oninput="filterCodes()">
+      </div>
+      <div class="table-wrap">
+        <table class="codes-table">
+          <thead>
+            <tr><th>激活码</th><th>状态</th><th>设备数</th><th>价格</th><th>备注</th><th>创建时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="codesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 价格统计 -->
+    <div class="panel">
+      <h2>📈 价格分布统计</h2>
+      <div id="priceGroups" class="price-groups"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let password = '';
+let allCodes = [];
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  t.style.background = msg.includes('错误') || msg.includes('失败') ? '#ef4444' : '#22c55e';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+
+async function doLogin() {
+  password = document.getElementById('adminPassword').value;
+  try {
+    const res = await fetch(`/api/admin/codes?password=${encodeURIComponent(password)}`);
+    const data = await res.json();
+    if (!data.success) {
+      document.getElementById('loginError').style.display = 'block';
+      return;
+    }
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('adminMain').style.display = 'block';
+    renderData(data);
+  } catch {
+    document.getElementById('loginError').textContent = '连接失败，请检查网络';
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+async function generateCodes() {
+  const count = document.getElementById('genCount').value;
+  const price = document.getElementById('genPrice').value;
+  const note = document.getElementById('genNote').value;
+  const res = await fetch(`/api/admin/generate?count=${count}&price=${price}&note=${encodeURIComponent(note)}&password=${encodeURIComponent(password)}`);
+  const data = await res.json();
+  if (!data.success) return showToast(data.message || '生成失败');
+
+  const area = document.getElementById('newCodesArea');
+  document.getElementById('newCodesText').value = data.codes.map(c => c.code).join('\n');
+  area.style.display = 'block';
+  showToast(`成功生成 ${data.codes.length} 个激活码`);
+  loadCodes();
+}
+
+async function loadCodes() {
+  const res = await fetch(`/api/admin/codes?password=${encodeURIComponent(password)}`);
+  const data = await res.json();
+  if (data.success) renderData(data);
+}
+
+function isToday(dateStr) {
+  const d = new Date(dateStr);
+  const now = new Date();
+  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+}
+
+function renderData(data) {
+  const { summary, codes } = data;
+  allCodes = codes;
+
+  document.getElementById('statTotal').textContent = summary.total;
+  document.getElementById('statUsed').textContent = summary.used;
+  const pct = summary.total > 0 ? ((summary.used / summary.total) * 100).toFixed(1) : 0;
+  document.getElementById('statUsedPct').textContent = `使用率 ${pct}%`;
+  document.getElementById('statRevenue').textContent = `¥${summary.revenue || 0}`;
+
+  // 今日收入 = 今日创建的已激活码
+  const todayActivated = codes.filter(c => c.devices.length > 0 && isToday(c.created));
+  const todayRevenue = todayActivated.reduce((s, c) => s + (c.price || 0), 0);
+  document.getElementById('statTodayRevenue').textContent = `¥${todayRevenue}`;
+  document.getElementById('statTodayCount').textContent = `今日 ${todayActivated.length} 笔`;
+
+  renderTable(codes);
+  renderPriceGroups(codes);
+}
+
+function filterCodes() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if (!q) return renderTable(allCodes);
+  const filtered = allCodes.filter(c =>
+    c.code.toLowerCase().includes(q) || (c.note || '').toLowerCase().includes(q)
+  );
+  renderTable(filtered);
+}
+
+function renderTable(codes) {
+  const tbody = document.getElementById('codesTableBody');
+  if (codes.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">暂无数据</td></tr>';
+    return;
+  }
+  tbody.innerHTML = codes.map(c => {
+    const status = !c.active ? '<span class="badge badge-revoked">已作废</span>' :
+                   c.devices.length > 0 ? '<span class="badge badge-active">已激活</span>' :
+                   '<span class="badge badge-unused">未使用</span>';
+    const date = new Date(c.created).toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+    const price = c.price ? `¥${c.price}` : '-';
+    const revokeBtn = c.active ? `<button class="btn btn-danger btn-sm" onclick="revokeCode('${c.code}')">作废</button>` : '';
+    return `<tr>
+      <td><span class="code-text">${c.code}</span></td>
+      <td>${status}</td>
+      <td>${c.devices.length}/5</td>
+      <td style="color:#FFD700;font-weight:600;">${price}</td>
+      <td style="color:rgba(255,255,255,0.4);font-size:13px;">${c.note || '-'}</td>
+      <td style="color:rgba(255,255,255,0.3);font-size:13px;">${date}</td>
+      <td>${revokeBtn}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderPriceGroups(codes) {
+  const activated = codes.filter(c => c.devices.length > 0 && c.active);
+  const groups = {};
+  activated.forEach(c => {
+    const p = c.price || 0;
+    groups[p] = (groups[p] || 0) + 1;
+  });
+  const el = document.getElementById('priceGroups');
+  if (Object.keys(groups).length === 0) {
+    el.innerHTML = '<span style="color:rgba(255,255,255,0.3);">暂无数据</span>';
+    return;
+  }
+  el.innerHTML = Object.entries(groups).sort((a,b) => b[1]-a[1]).map(([price, count]) =>
+    `<div class="price-tag"><div class="amt">¥${price}</div><div class="cnt">${count} 人购买 · ¥${price * count}</div></div>`
+  ).join('');
+}
+
+async function revokeCode(code) {
+  if (!confirm(`确定要作废激活码 ${code} 吗？已绑定的设备将无法使用。`)) return;
+  const res = await fetch('/api/admin/revoke', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, password })
+  });
+  const data = await res.json();
+  showToast(data.success ? data.message : (data.message || '作废失败'));
+  if (data.success) loadCodes();
+}
+
+function copyCodes() {
+  const text = document.getElementById('newCodesText').value;
+  navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板')).catch(() => {
+    const ta = document.getElementById('newCodesText');
+    ta.select(); document.execCommand('copy'); showToast('已复制到剪贴板');
+  });
+}
+</script>
+</body>
+</html>

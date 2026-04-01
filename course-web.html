@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页互动类AI赋能 - AI赋能教学大师课</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-quick-nav">
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span>AI教学大师课</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="courses.html" class="active">课程总览</a></li>
+      <li><a href="videos.html">视频教程</a></li>
+      <li><a href="prompts.html">提示词库</a></li>
+      <li><a href="tools.html">工具推荐</a></li>
+      <li><button class="theme-toggle">☀️</button></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-overlay"></div>
+</nav>
+
+
+<nav class="quick-nav" id="quickNav">
+  <a href="#scene-19"><span class="qnav-dot"></span>19 动态导学单</a>
+  <a href="#scene-20"><span class="qnav-dot"></span>20 单词消消乐</a>
+  <a href="#scene-21"><span class="qnav-dot"></span>21 学科模型</a>
+  <a href="#scene-22"><span class="qnav-dot"></span>22 RPG对话</a>
+  <a href="#scene-23"><span class="qnav-dot"></span>23 知识收纳</a>
+  <a href="#scene-24"><span class="qnav-dot"></span>24 智能体对话</a>
+  <a href="#scene-25"><span class="qnav-dot"></span>25 点名网页</a>
+  <a href="#scene-26"><span class="qnav-dot"></span>26 知识竞答</a>
+  <a href="#scene-27"><span class="qnav-dot"></span>27 知识博物馆</a>
+</nav>
+<header class="course-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="courses.html">课程总览</a> / 网页互动类AI赋能</div>
+    <h1>🌐 网页互动类AI赋能</h1>
+    <p>场景19-27 · 动态导学单、互动游戏、RPG对话、知识竞答等网页互动课件</p>
+  </div>
+</header>
+
+<div class="container page-top-padding" style="padding-top:20px;">
+
+  <!-- Scene 19 -->
+  <div class="scene-detail reveal" id="scene-19">
+    <div class="scene-detail-header">
+      <span class="sd-num">19</span>
+      <div class="sd-info">
+        <h2>动态导学单</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ DeepSeek / 飞象老师</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 60分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">用AI生成可以在浏览器中运行的动态导学单网页。学生可以在线填写答案、拖拽排序、点击交互，完成后还能自动评分。比传统纸质导学单更互动。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>用DeepSeek生成动态导学单的HTML代码</li>
+        <li><span class="step-num">2</span>将代码保存为.html文件</li>
+        <li><span class="step-num">3</span>在浏览器中打开测试</li>
+        <li><span class="step-num">4</span>也可以使用飞象老师的可视化编辑器拖拽制作</li>
+        <li><span class="step-num">5</span>发布到网页或发送给学生</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 动态导学单提示词（小学英语五年级示例）</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我生成一个小学五年级英语动态导学单网页（单个HTML文件，包含CSS和JS）。
+
+主题：Unit 3 "My Weekend Plan"
+
+功能要求：
+1. 顶部显示标题"我的周末计划 - Unit 3"
+2. 第一部分：词汇匹配（拖拽题）
+   - 左侧5个英文单词：visit, trip, supermarket, evening, tomorrow
+   - 右侧5个中文释义（乱序）
+   - 学生拖拽匹配，匹配正确显示绿色，错误显示红色
+3. 第二部分：选择题（5道）
+   - 每题4个选项，单选
+   - 题目围绕"What are you going to do?"句型
+4. 第三部分：填空题（5道）
+   - 根据图片或提示填写单词
+5. 底部有"提交"按钮和"重新开始"按钮
+6. 提交后显示得分和正确答案
+
+样式要求：
+- 适合小学生使用，界面友好，色彩明亮
+- 卡通风格，圆角设计
+- 响应式布局，手机和电脑都能用</div>
+    </div></div>
+
+  <!-- Scene 20 -->
+  <div class="scene-detail reveal" id="scene-20">
+    <div class="scene-detail-header">
+      <span class="sd-num">20</span>
+      <div class="sd-info">
+        <h2>单词消消乐</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 豆包</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 60分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">用AI生成一个类似"消消乐"的英语单词记忆游戏网页。学生通过匹配英文单词和中文释义来"消除"卡片，在游戏中记忆单词。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开豆包，输入单词消消乐制作指令</li>
+        <li><span class="step-num">2</span>替换指令中的单词列表为你需要的内容</li>
+        <li><span class="step-num">3</span>AI生成完整的HTML游戏代码</li>
+        <li><span class="step-num">4</span>保存为.html文件并在浏览器中测试</li>
+        <li><span class="step-num">5</span>发送给学生使用</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 单词消消乐制作指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我制作一个英语单词消消乐游戏网页（单个HTML文件，包含CSS和JS）。
+
+单词列表（英文-中文配对）：
+apple-苹果, banana-香蕉, cat-猫, dog-狗, elephant-大象, fish-鱼, grape-葡萄, house-房子
+
+游戏规则：
+1. 页面上显示16张卡片（8对），正面朝下
+2. 每对卡片一张是英文单词，一张是中文释义
+3. 玩家每次点击两张卡片翻开
+4. 如果英文和中文匹配正确，两张卡片消除（显示对勾动画后消失）
+5. 如果不匹配，1秒后翻回去
+6. 全部消除后显示"恭喜通关！"和用时
+7. 有重新开始按钮
+
+视觉要求：
+- 卡片使用翻转动画（3D CSS transform）
+- 匹配成功有星星特效
+- 配色活泼，适合小学生
+- 卡片大小适中，手机也能玩
+- 顶部显示已匹配数/总数 和 计时器</div>
+    </div></div>
+
+  <!-- Scene 21 -->
+  <div class="scene-detail reveal" id="scene-21">
+    <div class="scene-detail-header">
+      <span class="sd-num">21</span>
+      <div class="sd-info">
+        <h2>学科模型制作</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ DeepSeek / 飞象老师</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 50分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">用AI生成可交互的3D或2D学科模型网页。例如太阳系模型、分子结构模型、人体器官模型等，学生可以旋转、缩放、点击查看详情。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>确定需要制作的模型主题</li>
+        <li><span class="step-num">2</span>用DeepSeek生成3D模型的HTML代码（使用Three.js）</li>
+        <li><span class="step-num">3</span>保存并测试交互效果</li>
+        <li><span class="step-num">4</span>或使用飞象老师的可视化编辑器制作</li>
+        <li><span class="step-num">5</span>发布网页供学生探索学习</li>
+      </ol>
+    </div></div>
+
+  <!-- Scene 22 -->
+  <div class="scene-detail reveal" id="scene-22">
+    <div class="scene-detail-header">
+      <span class="sd-num">22</span>
+      <div class="sd-info">
+        <h2>RPG人物对话</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ DeepSeek / 飞象老师</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 60分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">制作一个类似RPG游戏的对话界面，学生通过与历史人物、文学角色或科学家的"对话"来学习知识。沉浸感极强，学习效果远超传统教学。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>用DeepSeek生成RPG对话网页的HTML代码</li>
+        <li><span class="step-num">2</span>设定对话角色（如李白、爱因斯坦等）</li>
+        <li><span class="step-num">3</span>预设对话分支和知识点</li>
+        <li><span class="step-num">4</span>添加角色头像和场景背景</li>
+        <li><span class="step-num">5</span>测试并发布</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 RPG人物对话提示词</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我制作一个RPG风格的人物对话网页（单个HTML文件，包含CSS和JS）。
+
+角色设定：
+- 对话角色：李白（唐代诗人）
+- 学生角色：现代小学生
+- 场景：月下饮酒
+
+对话内容要求：
+1. 开场：李白自我介绍，用诗意的语言
+2. 学生可以选择3个问题方向：
+   a. "李白先生，您为什么写这么多关于月亮的诗？"
+   b. "请告诉我《静夜思》的创作故事"
+   c. "您在唐朝的生活是怎样的？"
+3. 每个问题有2-3轮深度对话
+4. 对话中穿插李白的诗句
+5. 结尾李白给学生一句鼓励的话
+
+界面要求：
+- RPG游戏风格的对话框
+- 左侧显示李白头像（用CSS绘制的简约头像）
+- 右侧显示学生选项按钮
+- 对话打字机效果（逐字显示）
+- 背景是月夜的渐变色
+- 适合小学生使用</div>
+    </div></div>
+
+  <!-- Scene 23 -->
+  <div class="scene-detail reveal" id="scene-23">
+    <div class="scene-detail-header">
+      <span class="sd-num">23</span>
+      <div class="sd-info">
+        <h2>知识归类收纳</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ DeepSeek / 飞象老师</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 50分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">制作一个知识分类收纳游戏网页，学生将知识卡片拖拽到正确的分类框中。适合知识点归纳、概念分类、单元复习等场景。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>确定分类主题（如动物分类、植物分类、历史朝代等）</li>
+        <li><span class="step-num">2</span>用DeepSeek生成拖拽分类游戏的HTML代码</li>
+        <li><span class="step-num">3</span>替换为你的教学内容</li>
+        <li><span class="step-num">4</span>测试拖拽交互和判定逻辑</li>
+        <li><span class="step-num">5</span>发布给学生使用</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 知识收纳游戏提示词</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我制作一个知识归类收纳游戏网页（单个HTML文件，包含CSS和JS）。
+
+主题：动物分类（哺乳动物、鸟类、爬行动物、鱼类）
+
+知识卡片（共16张）：
+- 哺乳动物：老虎、海豚、蝙蝠、袋鼠
+- 鸟类：企鹅、老鹰、鸵鸟、鹦鹉
+- 爬行动物：鳄鱼、乌龟、蛇、变色龙
+- 鱼类：鲨鱼、金鱼、小丑鱼、河豚
+
+游戏规则：
+1. 顶部显示4个分类框（不同颜色）
+2. 下方显示16张知识卡片（随机排列）
+3. 学生拖拽卡片到正确的分类框中
+4. 放对了：卡片进入框中，显示✓
+5. 放错了：卡片弹回原位，抖动提示
+6. 全部分类完成后显示成绩
+
+视觉要求：
+- 分类框用不同颜色区分
+- 卡片有圆角和阴影
+- 拖拽过程有视觉反馈
+- 适合小学生使用，界面友好</div>
+    </div></div>
+
+  <!-- Scene 24 -->
+  <div class="scene-detail reveal" id="scene-24">
+    <div class="scene-detail-header">
+      <span class="sd-num">24</span>
+      <div class="sd-info">
+        <h2>智能体实时对话</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 希沃白板 / 文心 / 小云雀</span>
+          <span class="meta-tag">⭐⭐ 进阶</span>
+          <span class="meta-tag">⏱️ 40分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">创建一个AI智能体，扮演特定的角色与学生实时对话。可以是历史人物、科学概念拟人化、语言学习伙伴等。学生通过自然对话来学习知识。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>选择平台：希沃白板、文心一言或小云雀</li>
+        <li><span class="step-num">2</span>创建智能体，设定角色身份和性格</li>
+        <li><span class="step-num">3</span>编写系统提示词，限定智能体的回答范围</li>
+        <li><span class="step-num">4</span>设置知识库（上传相关资料）</li>
+        <li><span class="step-num">5</span>测试对话效果并调整</li>
+        <li><span class="step-num">6</span>分享给学生使用</li>
+      </ol>
+    </div></div>
+
+  <!-- Scene 25 -->
+  <div class="scene-detail reveal" id="scene-25">
+    <div class="scene-detail-header">
+      <span class="sd-num">25</span>
+      <div class="sd-info">
+        <h2>点名网页</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ DeepSeek</span>
+          <span class="meta-tag">⭐⭐ 进阶</span>
+          <span class="meta-tag">⏱️ 30分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">用AI生成一个随机点名网页，带有动画效果。点击按钮随机抽取一名学生，适用于课堂提问、分组、表演等场景。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>用DeepSeek生成点名网页HTML代码</li>
+        <li><span class="step-num">2</span>替换学生名单为你的班级名单</li>
+        <li><span class="step-num">3</span>保存为.html文件</li>
+        <li><span class="step-num">4</span>在课堂上使用，点击按钮随机点名</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 点名网页提示词</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我制作一个课堂随机点名网页（单个HTML文件，包含CSS和JS）。
+
+学生名单：
+张三, 李四, 王五, 赵六, 陈七, 周八, 吴九, 郑十, 刘一, 孙二
+
+功能要求：
+1. 页面中央显示一个大的名字展示区域
+2. 下方有一个"开始点名"按钮
+3. 点击按钮后，名字快速滚动切换（像老虎机一样）
+4. 3秒后停止，显示被选中的学生姓名
+5. 停止时有放大+弹跳动画效果
+6. 已被点名的学生不再参与下一轮
+7. 全部点完后显示"所有同学都已点名！"
+8. 有"重置"按钮可以重新开始
+
+视觉要求：
+- 大字号显示名字，清晰醒目
+- 滚动时有模糊效果
+- 选中时有彩色粒子庆祝特效
+- 背景是教室黑板风格（深绿色）
+- 适合投影到大屏幕使用</div>
+    </div></div>
+
+  <!-- Scene 26 -->
+  <div class="scene-detail reveal" id="scene-26">
+    <div class="scene-detail-header">
+      <span class="sd-num">26</span>
+      <div class="sd-info">
+        <h2>知识竞答小游戏</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ DeepSeek / 飞象老师</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 60分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">制作类似"一站到底"的知识竞答游戏网页。包含计时器、计分板、排行榜等功能，可以用于课堂知识竞赛、单元复习等。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>用DeepSeek生成知识竞答游戏的HTML代码</li>
+        <li><span class="step-num">2</span>替换题目为你的教学知识点</li>
+        <li><span class="step-num">3</span>调整难度和计分规则</li>
+        <li><span class="step-num">4</span>测试游戏流程</li>
+        <li><span class="step-num">5</span>发布用于课堂竞赛</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 知识竞答小游戏提示词</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我制作一个知识竞答小游戏网页（单个HTML文件，包含CSS和JS）。
+
+主题：小学四年级数学·运算定律
+
+题目（10道选择题）：
+1. 25×4=？ A.90 B.100 C.110 D.120（答案B）
+2. 125×8=？ A.900 B.1000 C.1100 D.1200（答案B）
+3. 36+64=？用简便方法 A.90 B.100 C.110 D.120（答案B）
+4. 25×(4+8)=？ A.300 B.200 C.250 D.350（答案A）
+5. 99×7=？用简便方法 A.693 B.700 C.694 D.707（答案A）
+6. 45+55+120=？ A.210 B.220 C.230 D.200（答案B）
+7. 102×5=？用简便方法 A.510 B.500 C.520 D.515（答案A）
+8. 25×32=？用简便方法 A.800 B.750 C.850 D.900（答案A）
+9. 98+45=？用凑整法 A.143 B.145 C.140 D.142（答案A）
+10. 99+99+99=？ A.297 B.300 C.290 D.295（答案A）
+
+游戏规则：
+1. 开始界面：标题 + 输入姓名 + 开始按钮
+2. 每题15秒倒计时，倒计时结束自动进入下一题
+3. 答对+10分，答错不扣分
+4. 实时显示当前分数和进度（第几题/共几题）
+5. 答题后立即显示对错，1秒后进入下一题
+6. 结束后显示总分、正确率、答题用时
+7. 有"再来一次"按钮
+
+视觉要求：
+- 答题界面清晰，选项用A/B/C/D按钮
+- 倒计时用圆形进度条显示
+- 答对绿色特效，答错红色抖动
+- 适合投影使用</div>
+    </div></div>
+
+  <!-- Scene 27 -->
+  <div class="scene-detail reveal" id="scene-27">
+    <div class="scene-detail-header">
+      <span class="sd-num">27</span>
+      <div class="sd-info">
+        <h2>知识博物馆</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 飞象老师</span>
+          <span class="meta-tag">⭐⭐⭐ 高级</span>
+          <span class="meta-tag">⏱️ 60分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">制作一个虚拟的"知识博物馆"网页，学生可以像逛博物馆一样浏览知识展品。每个展品是一个知识点的详细介绍，配有图片、音频和互动元素。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开飞象老师平台</li>
+        <li><span class="step-num">2</span>选择"知识博物馆"模板</li>
+        <li><span class="step-num">3</span>添加知识点展品（文字+图片+互动元素）</li>
+        <li><span class="step-num">4</span>设计展厅布局和导航路径</li>
+        <li><span class="step-num">5</span>添加背景音乐和音效</li>
+        <li><span class="step-num">6</span>发布分享给学生</li>
+      </ol>
+    </div></div>
+
+</div>
+
+<div style="height:60px;"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="courses.html">课程总览</a>
+      <a href="prompts.html">提示词库</a>
+      <a href="tools.html">工具推荐</a>
+    </div>
+    <p>© 2026 AI赋能教学大师课 · 让每位教师都拥有AI超能力</p>
+  </div>
+</footer>
+<button class="back-to-top">↑</button>
+<script src="js/main.js"></script>
+<!-- 激活码弹窗 -->
+<div id="unlockModal" class="unlock-modal" style="display:none;">
+  <div class="unlock-modal-overlay" onclick="closeUnlockModal()"></div>
+  <div class="unlock-modal-content">
+    <button class="unlock-modal-close" onclick="closeUnlockModal()">✕</button>
+    <div class="unlock-modal-icon">🔓</div>
+    <h2 class="unlock-modal-title">输入激活码解锁全部内容</h2>
+    <p class="unlock-modal-desc">输入您购买的激活码，即可解锁全部27个教学场景和完整提示词库</p>
+    <input type="text" id="activateCodeInput" class="unlock-input" placeholder="请输入激活码，如 TEACH-8A3K" maxlength="10">
+    <div id="activateError" class="unlock-error" style="display:none;"></div>
+    <button id="activateBtn" class="unlock-btn" onclick="submitActivation()">🚀 立即解锁</button>
+    <div class="unlock-modal-footer">
+      <p>💡 没有激活码？扫码或搜索微信号添加好友购买</p>
+      <div class="wechat-info">
+        <img src="assets/wechat-qr.jpg" alt="微信二维码" class="wechat-qr">
+        <p>微信号：<strong>ziqian9991</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/unlock.js"></script>
+</body>
+</html>

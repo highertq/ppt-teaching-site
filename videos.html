@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视频教程 - AI赋能教学大师课</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🎓</span>
+      <span>AI教学大师课</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="courses.html">课程总览</a></li>
+      <li><a href="videos.html" class="active">视频教程</a></li>
+      <li><a href="prompts.html">提示词库</a></li>
+      <li><a href="tools.html">工具推荐</a></li>
+      <li><button class="theme-toggle" aria-label="切换主题">☀️</button></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-overlay"></div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="padding-bottom:60px;">
+  <div class="hero-bg">
+    <canvas id="particles-canvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🎬 视频实操教学</div>
+    <h1>视频教程</h1>
+    <p class="hero-subtitle">跟着视频一步步操作，零基础也能学会</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number">27</span>
+        <span class="label">教学视频</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">6</span>
+        <span class="label">免费试看</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">4</span>
+        <span class="label">大板块</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">3h+</span>
+        <span class="label">总时长</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter & Grid -->
+<section class="container" style="margin-top:-20px;">
+  <!-- 筛选栏 -->
+  <div class="video-filter">
+    <div class="video-filter-group">
+      <span class="filter-label">板块：</span>
+      <button class="filter-btn active" data-filter="category" data-value="all">全部</button>
+      <button class="filter-btn" data-filter="category" data-value="text">文生类</button>
+      <button class="filter-btn" data-filter="category" data-value="video">视频类</button>
+      <button class="filter-btn" data-filter="category" data-value="audio">音频类</button>
+      <button class="filter-btn" data-filter="category" data-value="web">网页互动类</button>
+    </div>
+    <div class="video-filter-group">
+      <span class="filter-label">类型：</span>
+      <button class="filter-btn active" data-filter="type" data-value="all">全部</button>
+      <button class="filter-btn" data-filter="type" data-value="free">免费</button>
+      <button class="filter-btn" data-filter="type" data-value="vip">VIP</button>
+    </div>
+  </div>
+
+  <!-- 视频网格 -->
+  <div class="video-grid" id="videoGrid">
+
+    <!-- 文生类 -->
+    <div class="video-card free" data-category="text" data-type="free">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">10:00</span>
+        </div>
+        <span class="video-tag free">免费</span>
+      </div>
+      <div class="video-info">
+        <h3>AI一键生成教学设计</h3>
+        <p class="video-scene-link">关联场景：场景01 - AI一键生成教学设计</p>
+        <p class="video-desc">30秒生成完整公开课教学设计，含教学目标、重难点、教学流程</p>
+      </div>
+    </div>
+
+    <div class="video-card free" data-category="text" data-type="free">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag free">免费</span>
+      </div>
+      <div class="video-info">
+        <h3>AI生成教学图片</h3>
+        <p class="video-scene-link">关联场景：场景02 - AI生成教学图片</p>
+        <p class="video-desc">一句话生成教学用图，还支持一键抠图</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="text" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>AI生成Excel和Word文档</h3>
+        <p class="video-scene-link">关联场景：场景03 - AI生成Excel和Word文档</p>
+        <p class="video-desc">学生名单、成绩表、教案模板一键生成</p>
+      </div>
+    </div>
+
+    <div class="video-card free" data-category="text" data-type="free">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">12:00</span>
+        </div>
+        <span class="video-tag free">免费</span>
+      </div>
+      <div class="video-info">
+        <h3>AI一键生成PPT</h3>
+        <p class="video-scene-link">关联场景：场景04 - AI一键生成PPT</p>
+        <p class="video-desc">上传教学设计，自动生成精美PPT课件</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="text" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">06:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>AI生成知识图</h3>
+        <p class="video-scene-link">关联场景：场景05 - AI生成知识图</p>
+        <p class="video-desc">输入知识点，自动生成结构化知识图谱</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="text" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">06:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>AI生成课程图</h3>
+        <p class="video-scene-link">关联场景：场景06 - AI生成课程图</p>
+        <p class="video-desc">抽象公式变直观图片，理科老师必备</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="text" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">07:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>AI作文批改</h3>
+        <p class="video-scene-link">关联场景：场景07 - AI作文批改</p>
+        <p class="video-desc">拍照上传作文，AI自动批改评分</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="text" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">09:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>漫画导学单</h3>
+        <p class="video-scene-link">关联场景：场景08 - 漫画导学单</p>
+        <p class="video-desc">把预习任务变漫画，学生主动想学</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="text" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>课文变动漫</h3>
+        <p class="video-scene-link">关联场景：场景09 - 课文变动漫</p>
+        <p class="video-desc">课文内容自动变动漫视频</p>
+      </div>
+    </div>
+
+    <!-- 视频类 -->
+    <div class="video-card free" data-category="video" data-type="free">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">12:00</span>
+        </div>
+        <span class="video-tag free">免费</span>
+      </div>
+      <div class="video-info">
+        <h3>与课本人物打电话</h3>
+        <p class="video-scene-link">关联场景：场景10 - 与课本人物打电话</p>
+        <p class="video-desc">让课本人物活起来，和学生视频通话</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="video" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">10:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>AI助教融入PPT</h3>
+        <p class="video-scene-link">关联场景：场景11 - AI助教融入PPT</p>
+        <p class="video-desc">PPT里加一个AI小助手，自动说话互动</p>
+      </div>
+    </div>
+
+    <div class="video-card free" data-category="video" data-type="free">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag free">免费</span>
+      </div>
+      <div class="video-info">
+        <h3>动态PPT封面</h3>
+        <p class="video-scene-link">关联场景：场景12 - 动态PPT封面</p>
+        <p class="video-desc">静态封面变动态视频，开场就抓住眼球</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="video" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">07:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>人物指定动作视频</h3>
+        <p class="video-scene-link">关联场景：场景13 - 人物指定动作视频</p>
+        <p class="video-desc">照片里的人物跟着视频跳舞</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="video" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">09:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>高级数字人</h3>
+        <p class="video-scene-link">关联场景：场景14 - 高级数字人</p>
+        <p class="video-desc">不用真人出镜，AI数字人帮你讲课</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="video" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>文本变视频</h3>
+        <p class="video-scene-link">关联场景：场景15 - 文本变视频</p>
+        <p class="video-desc">一段文字描述自动变教学视频</p>
+      </div>
+    </div>
+
+    <!-- 音频类 -->
+    <div class="video-card vip" data-category="audio" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">07:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>AI声音制作</h3>
+        <p class="video-scene-link">关联场景：场景16 - AI声音制作</p>
+        <p class="video-desc">为教学视频设计专属角色声音</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="audio" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">06:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>声音克隆</h3>
+        <p class="video-scene-link">关联场景：场景17 - 声音克隆</p>
+        <p class="video-desc">录制10秒声音，AI帮你配音</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="audio" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">07:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>课文变歌曲</h3>
+        <p class="video-scene-link">关联场景：场景18 - 课文变歌曲</p>
+        <p class="video-desc">把知识点变成朗朗上口的歌曲</p>
+      </div>
+    </div>
+
+    <!-- 网页互动类 -->
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">09:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>动态导学单</h3>
+        <p class="video-scene-link">关联场景：场景19 - 动态导学单</p>
+        <p class="video-desc">可拖拽互动的电子导学单</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>单词消消乐</h3>
+        <p class="video-scene-link">关联场景：场景20 - 单词消消乐</p>
+        <p class="video-desc">自制单词配对游戏，课堂竞赛利器</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>学科模型制作</h3>
+        <p class="video-scene-link">关联场景：场景21 - 学科模型制作</p>
+        <p class="video-desc">立体几何三视图可操作模型</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">10:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>RPG人物对话</h3>
+        <p class="video-scene-link">关联场景：场景22 - RPG人物对话</p>
+        <p class="video-desc">和李白对饮畅谈，沉浸式学习《将进酒》</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">07:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>知识归类收纳</h3>
+        <p class="video-scene-link">关联场景：场景23 - 知识归类收纳</p>
+        <p class="video-desc">把知识点分类的小游戏</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">08:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>智能体实时对话</h3>
+        <p class="video-scene-link">关联场景：场景24 - 智能体实时对话</p>
+        <p class="video-desc">学生和课本角色实时对话练习</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">06:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>点名网页</h3>
+        <p class="video-scene-link">关联场景：场景25 - 点名网页</p>
+        <p class="video-desc">随机点名工具，课堂提问必备</p>
+      </div>
+    </div>
+
+    <div class="video-card free" data-category="web" data-type="free">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">10:00</span>
+        </div>
+        <span class="video-tag free">免费</span>
+      </div>
+      <div class="video-info">
+        <h3>知识竞答小游戏</h3>
+        <p class="video-scene-link">关联场景：场景26 - 知识竞答小游戏</p>
+        <p class="video-desc">红蓝两队竞赛，课堂互动天花板</p>
+      </div>
+    </div>
+
+    <div class="video-card vip" data-category="web" data-type="vip">
+      <div class="video-thumb">
+        <div class="video-thumb-placeholder">
+          <span class="play-icon">▶</span>
+          <span class="video-duration">07:00</span>
+        </div>
+        <span class="video-tag vip">VIP</span>
+      </div>
+      <div class="video-info">
+        <h3>知识博物馆</h3>
+        <p class="video-scene-link">关联场景：场景27 - 知识博物馆</p>
+        <p class="video-desc">沉浸式知识展馆，学生自主探索</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="courses.html">课程总览</a>
+      <a href="videos.html">视频教程</a>
+      <a href="prompts.html">提示词库</a>
+      <a href="tools.html">工具推荐</a>
+    </div>
+    <p class="footer-text">© 2025 AI赋能教学大师课 · 让每位老师都能用上AI</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="js/particles.js"></script>
+<script src="js/theme.js"></script>
+<script>
+// 筛选功能
+const filterState = { category: 'all', type: 'all' };
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const filterType = this.dataset.filter;
+    const value = this.dataset.value;
+    
+    filterState[filterType] = value;
+    
+    // 更新按钮状态
+    this.closest('.video-filter-group').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    
+    applyFilters();
+  });
+});
+
+function applyFilters() {
+  const cards = document.querySelectorAll('.video-card');
+  cards.forEach(card => {
+    const catMatch = filterState.category === 'all' || card.dataset.category === filterState.category;
+    const typeMatch = filterState.type === 'all' || card.dataset.type === filterState.type;
+    
+    if (catMatch && typeMatch) {
+      card.style.display = '';
+      requestAnimationFrame(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      });
+    } else {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px)';
+      setTimeout(() => { card.style.display = 'none'; }, 300);
+    }
+  });
+}
+
+// 初始化动画
+document.querySelectorAll('.video-card').forEach((card, i) => {
+  card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+  card.style.transitionDelay = `${i * 0.03}s`;
+});
+
+// 移动端菜单
+const hamburger = document.querySelector('.hamburger');
+const mobileOverlay = document.querySelector('.mobile-overlay');
+const navLinks = document.querySelector('.nav-links');
+
+if (hamburger) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+    mobileOverlay.classList.toggle('active');
+  });
+}
+if (mobileOverlay) {
+  mobileOverlay.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+    mobileOverlay.classList.remove('active');
+  });
+}
+</script>
+
+</body>
+</html>

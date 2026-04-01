@@ -1,0 +1,197 @@
+<!-- 激活码输入弹窗 -->
+<div id="unlockModal" class="unlock-modal" style="display:none;">
+  <div class="unlock-modal-overlay" onclick="closeUnlockModal()"></div>
+  <div class="unlock-modal-content">
+    <button class="unlock-modal-close" onclick="closeUnlockModal()">✕</button>
+    <div class="unlock-modal-icon">🔓</div>
+    <h2 class="unlock-modal-title">输入激活码解锁全部内容</h2>
+    <p class="unlock-modal-desc">输入您购买的激活码，即可解锁全部27个教学场景和完整提示词库</p>
+    <input type="text" id="activateCodeInput" class="unlock-input" placeholder="请输入激活码，如 TEACH-8A3K" maxlength="10">
+    <div id="activateError" class="unlock-error" style="display:none;"></div>
+    <button id="activateBtn" class="unlock-btn" onclick="submitActivation()">🚀 立即解锁</button>
+    <div class="unlock-modal-footer">
+      <p>💡 没有激活码？</p>
+      <p>购买激活码请联系微信 <strong>YOUR_WECHAT_ID</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 付费解锁系统 =====
+
+// 免费场景编号列表
+const FREE_SCENES = [1, 2, 4];
+
+// 获取/生成设备ID
+function getDeviceId() {
+  let id = localStorage.getItem('device_id');
+  if (!id) {
+    id = 'dev-' + crypto.randomUUID();
+    localStorage.setItem('device_id', id);
+  }
+  return id;
+}
+
+// 检查是否已激活
+async function checkActivation() {
+  const stored = JSON.parse(localStorage.getItem('activation') || 'null');
+  if (!stored || !stored.code) return false;
+
+  try {
+    const res = await fetch('/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: stored.code, deviceId: stored.deviceId })
+    });
+    const data = await res.json();
+    if (data.activated) return true;
+    // 激活已失效
+    localStorage.removeItem('activation');
+    return false;
+  } catch {
+    // 离线时信任本地缓存
+    return true;
+  }
+}
+
+// 获取当前页面的场景编号（从URL或id提取）
+function getSceneNumFromElement(el) {
+  const id = el.id || '';
+  const match = id.match(/scene-(\d+)/);
+  return match ? parseInt(match[1]) : null;
+}
+
+// 初始化锁定系统
+async function initLockSystem() {
+  const isActivated = await checkActivation();
+
+  if (isActivated) {
+    // 已激活，移除所有遮罩
+    document.querySelectorAll('.locked-overlay').forEach(o => o.remove());
+    document.querySelectorAll('[data-locked]').forEach(el => {
+      el.style.filter = '';
+      el.style.pointerEvents = '';
+    });
+    return;
+  }
+
+  // 未激活，对付费场景的步骤和提示词区域加锁
+  document.querySelectorAll('.scene-detail').forEach(scene => {
+    const num = getSceneNumFromElement(scene);
+    if (num === null || FREE_SCENES.includes(num)) return;
+
+    // 对 scene-steps 加遮罩
+    scene.querySelectorAll('.scene-steps').forEach(steps => {
+      steps.style.position = 'relative';
+      const overlay = createLockOverlay();
+      steps.appendChild(overlay);
+    });
+
+    // 对 prompt-box 加遮罩
+    scene.querySelectorAll('.prompt-box').forEach(box => {
+      box.style.position = 'relative';
+      const overlay = createLockOverlay();
+      box.appendChild(overlay);
+    });
+  });
+
+  // 对提示词库页面加锁（前3条免费）
+  initPromptsLock();
+}
+
+// 创建锁定遮罩
+function createLockOverlay() {
+  const overlay = document.createElement('div');
+  overlay.className = 'locked-overlay';
+  overlay.innerHTML = `
+    <div class="locked-content">
+      <div class="locked-icon">🔒</div>
+      <div class="locked-title">VIP会员专享内容</div>
+      <div class="locked-desc">解锁查看完整操作步骤和提示词模板</div>
+      <button class="locked-unlock-btn" onclick="openUnlockModal()">✨ 立即解锁</button>
+    </div>
+  `;
+  return overlay;
+}
+
+// 提示词库页面锁定
+function initPromptsLock() {
+  const cards = document.querySelectorAll('.prompt-card');
+  // 前3条免费：教学设计生成、教学图片生成、PPT简单指令
+  cards.forEach((card, index) => {
+    if (index < 3) return;
+    const body = card.querySelector('.prompt-card-body');
+    if (!body) return;
+    body.style.position = 'relative';
+    const overlay = createLockOverlay();
+    overlay.querySelector('.locked-desc').textContent = '解锁查看完整提示词';
+    body.appendChild(overlay);
+  });
+}
+
+// 打开激活码弹窗
+function openUnlockModal() {
+  document.getElementById('unlockModal').style.display = 'flex';
+  document.getElementById('activateCodeInput').value = '';
+  document.getElementById('activateError').style.display = 'none';
+  setTimeout(() => document.getElementById('activateCodeInput').focus(), 100);
+}
+
+// 关闭弹窗
+function closeUnlockModal() {
+  document.getElementById('unlockModal').style.display = 'none';
+}
+
+// 提交激活
+async function submitActivation() {
+  const code = document.getElementById('activateCodeInput').value.trim().toUpperCase();
+  const errorEl = document.getElementById('activateError');
+  const btn = document.getElementById('activateBtn');
+
+  if (!code) {
+    errorEl.textContent = '请输入激活码';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ 验证中...';
+
+  try {
+    const deviceId = getDeviceId();
+    const res = await fetch('/api/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, deviceId })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      localStorage.setItem('activation', JSON.stringify({ code, deviceId }));
+      closeUnlockModal();
+      // 移除所有遮罩并刷新内容
+      document.querySelectorAll('.locked-overlay').forEach(o => o.remove());
+      document.querySelectorAll('.scene-steps, .prompt-card-body').forEach(el => {
+        el.style.position = '';
+      });
+    } else {
+      errorEl.textContent = data.message || '激活失败';
+      errorEl.style.display = 'block';
+    }
+  } catch (err) {
+    errorEl.textContent = '网络错误，请检查连接后重试';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 立即解锁';
+  }
+}
+
+// 回车提交
+document.getElementById('activateCodeInput')?.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') submitActivation();
+});
+
+// 页面加载后初始化
+document.addEventListener('DOMContentLoaded', initLockSystem);
+</script>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文生类AI赋能 - AI赋能教学大师课</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="has-quick-nav">
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span>AI教学大师课</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="courses.html" class="active">课程总览</a></li>
+      <li><a href="videos.html">视频教程</a></li>
+      <li><a href="prompts.html">提示词库</a></li>
+      <li><a href="tools.html">工具推荐</a></li>
+      <li><button class="theme-toggle">☀️</button></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-overlay"></div>
+</nav>
+
+
+<nav class="quick-nav" id="quickNav">
+  <a href="#scene-1"><span class="qnav-dot"></span>01 教学设计</a>
+  <a href="#scene-2"><span class="qnav-dot"></span>02 教学图片</a>
+  <a href="#scene-3"><span class="qnav-dot"></span>03 生成文档</a>
+  <a href="#scene-4"><span class="qnav-dot"></span>04 生成PPT</a>
+  <a href="#scene-5"><span class="qnav-dot"></span>05 知识图</a>
+  <a href="#scene-6"><span class="qnav-dot"></span>06 课程图</a>
+  <a href="#scene-7"><span class="qnav-dot"></span>07 作文批改</a>
+  <a href="#scene-8"><span class="qnav-dot"></span>08 漫画导学单</a>
+  <a href="#scene-9"><span class="qnav-dot"></span>09 课文变动漫</a>
+</nav>
+<header class="course-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="courses.html">课程总览</a> / 文生类AI赋能</div>
+    <h1>📝 文生类AI赋能</h1>
+    <p>场景01-09 · 用AI生成教学设计、图片、PPT、文档、知识图等文本和图片类教学资源</p>
+  </div>
+</header>
+
+<div class="container page-top-padding" style="padding-top:20px;">
+
+  <!-- Scene 01 -->
+  <div class="scene-detail reveal" id="scene-1">
+    <div class="scene-detail-header">
+      <span class="sd-num">01</span>
+      <div class="sd-info">
+        <h2>AI一键生成教学设计</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 豆包 / 千问</span>
+          <span class="meta-tag">🌟 入门</span>
+          <span class="meta-tag">⏱️ 30分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">利用AI大模型（豆包或千问），输入课程信息后快速生成完整的课堂教学设计。包括教学目标、重难点、教学过程、板书设计等完整内容，大幅减少备课时间。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开豆包（doubao.com）或通义千问（tongyi.aliyun.com）</li>
+        <li><span class="step-num">2</span>将教学设计提示词模板粘贴到对话框中</li>
+        <li><span class="step-num">3</span>替换提示词中的【课程名称】【年级】【学科】等信息</li>
+        <li><span class="step-num">4</span>发送给AI，等待生成完整教学设计</li>
+        <li><span class="step-num">5</span>根据需要微调内容，保存到文档中</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 提示词模板</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">帮我生成一份小学四年级语文《观潮》校级公开课完整教学设计。
+
+要求如下：
+1. 教学目标要包含知识与能力、过程与方法、情感态度与价值观三个维度
+2. 明确列出教学重点和教学难点
+3. 教学过程要详细，包含：导入环节（5分钟）、初读感知（10分钟）、精读品析（15分钟）、拓展延伸（8分钟）、课堂小结（2分钟）
+4. 每个环节要写明教师活动和学生活动
+5. 包含板书设计
+6. 课后作业布置
+7. 教学反思预留位置
+
+请使用表格形式呈现教学过程，使内容更清晰易读。</div>
+    </div></div>
+
+  <!-- Scene 02 -->
+  <div class="scene-detail reveal" id="scene-2">
+    <div class="scene-detail-header">
+      <span class="sd-num">02</span>
+      <div class="sd-info">
+        <h2>AI生成教学图片</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 豆包</span>
+          <span class="meta-tag">🌟 入门</span>
+          <span class="meta-tag">⏱️ 20分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">使用豆包的图片生成功能，根据教学内容生成配套的教学用图。可用于PPT插图、教学挂图、情景图片等，让课堂更加生动形象。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开豆包（doubao.com），切换到图片生成模式</li>
+        <li><span class="step-num">2</span>输入教学图片提示词，描述你需要的图片内容</li>
+        <li><span class="step-num">3</span>调整图片尺寸（建议16:9用于PPT，4:3用于教学挂图）</li>
+        <li><span class="step-num">4</span>生成后选择最满意的一张下载保存</li>
+        <li><span class="step-num">5</span>如需去除背景，使用豆包的抠图功能</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 教学图片提示词</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我生成一张教学专用图片，主题：【教学主题/知识点】。
+
+要求：
+1. 风格：卡通手绘风格，色彩明亮温暖，适合小学生
+2. 画面内容：【描述具体的画面元素】
+3. 构图：居中构图，主体突出，背景简洁不喧宾夺主
+4. 尺寸：16:9横版
+5. 无文字水印
+
+例如：请帮我生成一张教学专用图片，主题：太阳系的八大行星。风格：卡通手绘风格，色彩明亮。画面内容：太阳在中心发光，八大行星按照从近到远的顺序排列在轨道上，每颗行星颜色准确。构图：居中构图。</div>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 抠图指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">对这张图片进行抠图，去除背景，只保留主体内容。请保持边缘平滑自然。</div>
+    </div></div>
+
+  <!-- Scene 03 -->
+  <div class="scene-detail reveal" id="scene-3">
+    <div class="scene-detail-header">
+      <span class="sd-num">03</span>
+      <div class="sd-info">
+        <h2>AI生成文档（Excel/Word）</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 豆包 / 千问</span>
+          <span class="meta-tag">🌟 入门</span>
+          <span class="meta-tag">⏱️ 30分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">让AI帮你整理信息、生成表格（Excel）或标准格式文档（Word）。适合制作学生名单、成绩统计表、考试分析报告、教学计划等。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开豆包或千问</li>
+        <li><span class="step-num">2</span>输入需要整理的原始信息或描述文档需求</li>
+        <li><span class="step-num">3</span>AI会生成表格或文档格式的内容</li>
+        <li><span class="step-num">4</span>复制到Excel或Word中进行微调</li>
+        <li><span class="step-num">5</span>保存并打印使用</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 Excel生成指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">帮我把以下信息整理成表格，以excel形式输出，包含以下列：【列名1】、【列名2】、【列名3】等。
+
+信息如下：
+【粘贴你的原始数据或描述需求】
+
+要求：
+1. 表头加粗居中
+2. 数据对齐整齐
+3. 如有数值数据，自动计算合计行
+4. 适合直接复制到Excel使用</div>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 Word文档指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">请帮我生成一份Word标准格式的【文档名称】。
+
+要求：
+1. 标题：居中，二号黑体，加粗
+2. 正文：小四号宋体，1.5倍行距
+3. 一级标题：三号黑体
+4. 二级标题：四号楷体
+5. 内容要点：【描述文档的具体内容要求】
+
+请按标准公文格式排版。</div>
+    </div></div>
+
+  <!-- Scene 04 -->
+  <div class="scene-detail reveal" id="scene-4">
+    <div class="scene-detail-header">
+      <span class="sd-num">04</span>
+      <div class="sd-info">
+        <h2>AI生成PPT</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 豆包</span>
+          <span class="meta-tag">🌟 入门</span>
+          <span class="meta-tag">⏱️ 40分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">上传教学设计文档给AI，让豆包自动生成结构清晰、图文并茂的PPT课件。支持自定义风格、配色和页面数量。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>准备好教学设计文档</li>
+        <li><span class="step-num">2</span>打开豆包，使用简单指令或具体指令模板</li>
+        <li><span class="step-num">3</span>上传教学设计文件作为附件</li>
+        <li><span class="step-num">4</span>AI会生成PPT大纲供你确认</li>
+        <li><span class="step-num">5</span>确认后生成完整PPT，下载编辑微调</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 PPT简单指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">帮我根据教学设计（见附件）生成一个PPT，风格卡通，图文并茂，重点突出。</div>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 PPT具体指令模板</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">帮我根据附件中的教学设计，生成一个完整的PPT课件。
+
+具体要求：
+1. 共15页左右
+2. 风格：卡通插画风格，色彩活泼明快，适合小学课堂
+3. 页面规划：
+   - 第1页：封面（课程名称、年级、教师姓名）
+   - 第2页：教学目标（三个维度）
+   - 第3页：教学重难点
+   - 第4页：导入环节（配情境图）
+   - 第5-8页：新课讲授（图文并茂，每页一个知识点）
+   - 第9-11页：课堂活动/互动环节
+   - 第12-13页：练习巩固
+   - 第14页：课堂小结
+   - 第15页：课后作业
+4. 每页要有清晰的标题和要点
+5. 配合教学内容配上合适的插图
+6. 重点内容用不同颜色或加粗标注</div>
+    </div></div>
+
+  <!-- Scene 05 -->
+  <div class="scene-detail reveal" id="scene-5">
+    <div class="scene-detail-header">
+      <span class="sd-num">05</span>
+      <div class="sd-info">
+        <h2>AI生成知识图</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ PicDoc</span>
+          <span class="meta-tag">🌟⭐ 进阶</span>
+          <span class="meta-tag">⏱️ 30分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">使用PicDoc工具，输入知识点后自动生成结构化的知识图/思维导图。帮助学生理清知识脉络，建立完整的知识体系。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开PicDoc（picdoc.cn），注册登录</li>
+        <li><span class="step-num">2</span>选择"知识图"模板</li>
+        <li><span class="step-num">3</span>输入核心知识点和关联概念</li>
+        <li><span class="step-num">4</span>AI自动生成知识图谱</li>
+        <li><span class="step-num">5</span>可手动调整节点位置和连线</li>
+        <li><span class="step-num">6</span>导出为图片或PDF用于课堂教学</li>
+      </ol>
+    </div></div>
+
+  <!-- Scene 06 -->
+  <div class="scene-detail reveal" id="scene-6">
+    <div class="scene-detail-header">
+      <span class="sd-num">06</span>
+      <div class="sd-info">
+        <h2>AI生成课程图</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ PicDoc</span>
+          <span class="meta-tag">🌟⭐ 进阶</span>
+          <span class="meta-tag">⏱️ 30分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">利用PicDoc生成课程相关的图解、流程图、关系图等可视化内容。适合展示学科知识的内在逻辑和结构关系。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开PicDoc，选择"课程图"模板</li>
+        <li><span class="step-num">2</span>输入课程主题和需要展示的知识点</li>
+        <li><span class="step-num">3</span>选择合适的图表类型（流程图、关系图、结构图等）</li>
+        <li><span class="step-num">4</span>AI生成后可编辑调整</li>
+        <li><span class="step-num">5</span>导出高清图片用于教学</li>
+      </ol>
+    </div></div>
+
+  <!-- Scene 07 -->
+  <div class="scene-detail reveal" id="scene-7">
+    <div class="scene-detail-header">
+      <span class="sd-num">07</span>
+      <div class="sd-info">
+        <h2>作文批改</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 蜜蜂家校</span>
+          <span class="meta-tag">🌟 入门</span>
+          <span class="meta-tag">⏱️ 20分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">使用蜜蜂家校的AI作文批改功能，上传学生作文后自动批改。包括错别字检测、语法纠正、评分建议和改进意见，极大减轻教师批改负担。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开蜜蜂家校平台（mifengjiaxiao.com）</li>
+        <li><span class="step-num">2</span>进入"作文批改"功能模块</li>
+        <li><span class="step-num">3</span>上传或粘贴学生作文内容</li>
+        <li><span class="step-num">4</span>设置年级和作文要求（字数、主题等）</li>
+        <li><span class="step-num">5</span>AI自动批改并生成详细评语</li>
+        <li><span class="step-num">6</span>教师审核后一键发送给家长和学生</li>
+      </ol>
+    </div></div>
+
+  <!-- Scene 08 -->
+  <div class="scene-detail reveal" id="scene-8">
+    <div class="scene-detail-header">
+      <span class="sd-num">08</span>
+      <div class="sd-info">
+        <h2>漫画导学单</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 松果时刻</span>
+          <span class="meta-tag">🌟⭐ 进阶</span>
+          <span class="meta-tag">⏱️ 40分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">使用松果时刻生成漫画形式的导学单，把枯燥的文字预习变成生动的漫画故事。适合英语课、语文课的课前预习或课后复习。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开松果时刻（songguoshike.com）</li>
+        <li><span class="step-num">2</span>选择"漫画生成"功能</li>
+        <li><span class="step-num">3</span>输入故事情节或对话内容</li>
+        <li><span class="step-num">4</span>选择漫画风格（单人视角或多人对话）</li>
+        <li><span class="step-num">5</span>生成漫画导学单</li>
+        <li><span class="step-num">6</span>下载打印分发给学生</li>
+      </ol>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 单人称漫画指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">以第一人称视角，画出Mike的一天。要求分6个场景：
+
+场景1：Mike早上7点起床，伸懒腰
+场景2：Mike吃早餐，桌上有一碗牛奶和面包
+场景3：Mike背书包走在去学校的路上
+场景4：Mike在教室里认真听课
+场景5：Mike和同学们在操场上踢球
+场景6：Mike晚上在家写作业
+
+风格要求：Q版卡通，色彩明亮，适合小学生，每格标注英文时间表达。</div>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 多人称漫画指令</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">帮我根据以下对话，画成漫画：
+
+Tom: Hi, Lucy! How are you today?
+Lucy: I'm fine, thank you. And you?
+Tom: I'm great! What's your favorite subject?
+Lucy: I like English best. What about you?
+Tom: I like math. It's very interesting.
+Lucy: Let's study together after school!
+Tom: Good idea! See you after school.
+
+要求：
+1. 两个卡通人物Tom和Lucy进行对话
+2. 分6格呈现，每格一个对话回合
+3. 风格：日系漫画风格，色彩清新
+4. 每格下方标注英文对话文字
+5. 人物表情要生动自然</div>
+    </div>
+    <div class="prompt-box">
+      <h4>💡 任务导学单提示词</h4>
+      <button class="copy-btn" onclick="copyToClipboard(this.parentElement.querySelector('.prompt-content').textContent, this)">📋 复制</button>
+      <div class="prompt-content">帮我做一个名为"探索太阳系"的任务导学单，面向小学四年级科学课。
+
+包含以下板块：
+1. 【课前预习】3-4个预习问题，引导学生提前思考
+2. 【知识探究】以表格形式列出八大行星的关键信息（名称、距太阳远近、大小特征、1-2个有趣知识点）
+3. 【动手实践】设计一个简单的实验或观察活动
+4. 【思考讨论】2个开放性问题
+5. 【自我评价】学习效果自评表（1-5星评分）
+
+请用图文并茂的方式呈现，适合打印使用。</div>
+    </div></div>
+
+  <!-- Scene 09 -->
+  <div class="scene-detail reveal" id="scene-9">
+    <div class="scene-detail-header">
+      <span class="sd-num">09</span>
+      <div class="sd-info">
+        <h2>课文变动漫</h2>
+        <div class="scene-meta">
+          <span class="meta-tag">🛠️ 松果时刻</span>
+          <span class="meta-tag">🌟⭐ 进阶</span>
+          <span class="meta-tag">⏱️ 40分钟</span>
+        </div>
+      </div>
+    </div>
+    <p class="scene-description">将课文内容通过AI转化为动漫视频或动态漫画，让课文"活"起来。适合语文古诗词、课文情境再现、英语对话场景等。</p>
+    <div class="scene-steps">
+      <h3>📝 操作步骤</h3>
+      <ol class="step-list">
+        <li><span class="step-num">1</span>打开松果时刻</li>
+        <li><span class="step-num">2</span>选择"图文生视频"或"故事动画"功能</li>
+        <li><span class="step-num">3</span>输入课文内容或故事情节描述</li>
+        <li><span class="step-num">4</span>选择动画风格和角色形象</li>
+        <li><span class="step-num">5</span>生成动漫视频</li>
+        <li><span class="step-num">6</span>下载用于课堂播放</li>
+      </ol>
+    </div></div>
+
+</div>
+
+<div style="height:60px;"></div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="courses.html">课程总览</a>
+      <a href="prompts.html">提示词库</a>
+      <a href="tools.html">工具推荐</a>
+    </div>
+    <p>© 2026 AI赋能教学大师课 · 让每位教师都拥有AI超能力</p>
+  </div>
+</footer>
+<button class="back-to-top">↑</button>
+<script src="js/main.js"></script>
+<!-- 激活码弹窗 -->
+<div id="unlockModal" class="unlock-modal" style="display:none;">
+  <div class="unlock-modal-overlay" onclick="closeUnlockModal()"></div>
+  <div class="unlock-modal-content">
+    <button class="unlock-modal-close" onclick="closeUnlockModal()">✕</button>
+    <div class="unlock-modal-icon">🔓</div>
+    <h2 class="unlock-modal-title">输入激活码解锁全部内容</h2>
+    <p class="unlock-modal-desc">输入您购买的激活码，即可解锁全部27个教学场景和完整提示词库</p>
+    <input type="text" id="activateCodeInput" class="unlock-input" placeholder="请输入激活码，如 TEACH-8A3K" maxlength="10">
+    <div id="activateError" class="unlock-error" style="display:none;"></div>
+    <button id="activateBtn" class="unlock-btn" onclick="submitActivation()">🚀 立即解锁</button>
+    <div class="unlock-modal-footer">
+      <p>💡 没有激活码？扫码或搜索微信号添加好友购买</p>
+      <div class="wechat-info">
+        <img src="assets/wechat-qr.jpg" alt="微信二维码" class="wechat-qr">
+        <p>微信号：<strong>ziqian9991</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/unlock.js"></script>
+</body>
+</html>

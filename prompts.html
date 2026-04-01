@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提示词库 - AI赋能教学大师课</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span>AI教学大师课</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="courses.html">课程总览</a></li>
+      <li><a href="prompts.html" class="active">提示词库</a></li>
+      <li><a href="tools.html">工具推荐</a></li>
+      <li><button class="theme-toggle">☀️</button></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-overlay"></div>
+</nav>
+
+<div class="page-top-padding">
+  <section class="section">
+    <div class="container">
+      <div class="section-title reveal">
+        <h2>📋 提示词库</h2>
+        <p>所有场景的提示词模板，一键复制即可使用</p>
+        <div class="accent-line"></div>
+      </div>
+
+      <div class="search-box reveal">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="prompt-search" placeholder="搜索提示词...（如：PPT、作文、游戏）">
+      </div>
+
+      <!-- 文生类 -->
+      <div class="prompt-category reveal">
+        <h3>📝 文生类提示词</h3>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>教学设计生成</h4>
+            <span class="scene-tag">场景01 · 豆包/千问</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">帮我生成一份小学四年级语文《观潮》校级公开课完整教学设计。
+
+要求如下：
+1. 教学目标要包含知识与能力、过程与方法、情感态度与价值观三个维度
+2. 明确列出教学重点和教学难点
+3. 教学过程要详细，包含：导入环节（5分钟）、初读感知（10分钟）、精读品析（15分钟）、拓展延伸（8分钟）、课堂小结（2分钟）
+4. 每个环节要写明教师活动和学生活动
+5. 包含板书设计
+6. 课后作业布置
+7. 教学反思预留位置
+
+请使用表格形式呈现教学过程，使内容更清晰易读。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>教学图片生成</h4>
+            <span class="scene-tag">场景02 · 豆包</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我生成一张教学专用图片，主题：【教学主题/知识点】。
+
+要求：
+1. 风格：卡通手绘风格，色彩明亮温暖，适合小学生
+2. 画面内容：【描述具体的画面元素】
+3. 构图：居中构图，主体突出，背景简洁不喧宾夺主
+4. 尺寸：16:9横版
+5. 无文字水印</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>抠图指令</h4>
+            <span class="scene-tag">场景02 · 豆包</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">对这张图片进行抠图，去除背景，只保留主体内容。请保持边缘平滑自然。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>Excel表格生成</h4>
+            <span class="scene-tag">场景03 · 豆包/千问</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">帮我把以下信息整理成表格，以excel形式输出，包含以下列：【列名1】、【列名2】、【列名3】等。
+
+信息如下：
+【粘贴你的原始数据或描述需求】
+
+要求：
+1. 表头加粗居中
+2. 数据对齐整齐
+3. 如有数值数据，自动计算合计行
+4. 适合直接复制到Excel使用</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>Word文档生成</h4>
+            <span class="scene-tag">场景03 · 豆包/千问</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我生成一份Word标准格式的【文档名称】。
+
+要求：
+1. 标题：居中，二号黑体，加粗
+2. 正文：小四号宋体，1.5倍行距
+3. 一级标题：三号黑体
+4. 二级标题：四号楷体
+5. 内容要点：【描述文档的具体内容要求】
+
+请按标准公文格式排版。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>PPT简单指令</h4>
+            <span class="scene-tag">场景04 · 豆包</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">帮我根据教学设计（见附件）生成一个PPT，风格卡通，图文并茂，重点突出。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>PPT具体指令模板</h4>
+            <span class="scene-tag">场景04 · 豆包</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">帮我根据附件中的教学设计，生成一个完整的PPT课件。
+
+具体要求：
+1. 共15页左右
+2. 风格：卡通插画风格，色彩活泼明快，适合小学课堂
+3. 页面规划：
+   - 第1页：封面（课程名称、年级、教师姓名）
+   - 第2页：教学目标（三个维度）
+   - 第3页：教学重难点
+   - 第4页：导入环节（配情境图）
+   - 第5-8页：新课讲授（图文并茂，每页一个知识点）
+   - 第9-11页：课堂活动/互动环节
+   - 第12-13页：练习巩固
+   - 第14页：课堂小结
+   - 第15页：课后作业
+4. 每页要有清晰的标题和要点
+5. 配合教学内容配上合适的插图
+6. 重点内容用不同颜色或加粗标注</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>任务导学单</h4>
+            <span class="scene-tag">场景08 · 松果时刻</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">帮我做一个名为"探索太阳系"的任务导学单，面向小学四年级科学课。
+
+包含以下板块：
+1. 【课前预习】3-4个预习问题，引导学生提前思考
+2. 【知识探究】以表格形式列出八大行星的关键信息（名称、距太阳远近、大小特征、1-2个有趣知识点）
+3. 【动手实践】设计一个简单的实验或观察活动
+4. 【思考讨论】2个开放性问题
+5. 【自我评价】学习效果自评表（1-5星评分）
+
+请用图文并茂的方式呈现，适合打印使用。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>单人漫画指令</h4>
+            <span class="scene-tag">场景08 · 松果时刻</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">以第一人称视角，画出Mike的一天。要求分6个场景：
+
+场景1：Mike早上7点起床，伸懒腰
+场景2：Mike吃早餐，桌上有一碗牛奶和面包
+场景3：Mike背书包走在去学校的路上
+场景4：Mike在教室里认真听课
+场景5：Mike和同学们在操场上踢球
+场景6：Mike晚上在家写作业
+
+风格要求：Q版卡通，色彩明亮，适合小学生，每格标注英文时间表达。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>多人漫画指令</h4>
+            <span class="scene-tag">场景08 · 松果时刻</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">帮我根据以下对话，画成漫画：
+
+Tom: Hi, Lucy! How are you today?
+Lucy: I'm fine, thank you. And you?
+Tom: I'm great! What's your favorite subject?
+Lucy: I like English best. What about you?
+Tom: I like math. It's very interesting.
+Lucy: Let's study together after school!
+Tom: Good idea! See you after school.
+
+要求：
+1. 两个卡通人物Tom和Lucy进行对话
+2. 分6格呈现，每格一个对话回合
+3. 风格：日系漫画风格，色彩清新
+4. 每格下方标注英文对话文字
+5. 人物表情要生动自然</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 视频类 -->
+      <div class="prompt-category reveal">
+        <h3>🎥 视频类提示词</h3>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>课本人物电话对话脚本</h4>
+            <span class="scene-tag">场景10 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我写一段模拟电话对话，场景是：一个现代小学生打电话给【课本人物名称】。
+
+要求：
+1. 对话自然流畅，模拟真实电话交流的语气
+2. 学生的问题要与课本内容相关
+3. 课本人物的回答要符合其性格特点和故事背景
+4. 对话时长约2分钟（300字左右）
+5. 开头要有电话接通的问候语
+6. 结尾要有礼貌的告别语</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音频类 -->
+      <div class="prompt-category reveal">
+        <h3>🎵 音频类提示词</h3>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>课文改编歌词</h4>
+            <span class="scene-tag">场景18 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请把以下课文内容改编成一首歌词：
+
+【粘贴课文内容】
+
+要求：
+1. 保留原文的核心内容和意境
+2. 歌词结构：主歌-副歌-主歌-副歌-桥段-副歌
+3. 风格：【Rap/流行/民谣/摇滚】，节奏感强，朗朗上口
+4. 韵脚要工整，适合演唱
+5. 适当加入现代元素，让古文与现代碰撞
+6. 总长度约2-3分钟的歌曲</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 网页互动类 -->
+      <div class="prompt-category reveal">
+        <h3>🌐 网页互动类提示词</h3>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>动态导学单（小学英语示例）</h4>
+            <span class="scene-tag">场景19 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我生成一个小学五年级英语动态导学单网页（单个HTML文件，包含CSS和JS）。
+
+主题：Unit 3 "My Weekend Plan"
+
+功能要求：
+1. 顶部显示标题"我的周末计划 - Unit 3"
+2. 第一部分：词汇匹配（拖拽题）
+   - 左侧5个英文单词：visit, trip, supermarket, evening, tomorrow
+   - 右侧5个中文释义（乱序）
+   - 学生拖拽匹配，匹配正确显示绿色，错误显示红色
+3. 第二部分：选择题（5道），围绕"What are you going to do?"句型
+4. 第三部分：填空题（5道），根据图片或提示填写单词
+5. 底部有"提交"按钮和"重新开始"按钮
+6. 提交后显示得分和正确答案
+
+样式要求：适合小学生使用，界面友好，色彩明亮，卡通风格，圆角设计，响应式布局。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>单词消消乐</h4>
+            <span class="scene-tag">场景20 · 豆包</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我制作一个英语单词消消乐游戏网页（单个HTML文件，包含CSS和JS）。
+
+单词列表（英文-中文配对）：
+apple-苹果, banana-香蕉, cat-猫, dog-狗, elephant-大象, fish-鱼, grape-葡萄, house-房子
+
+游戏规则：
+1. 页面上显示16张卡片（8对），正面朝下
+2. 每对卡片一张是英文单词，一张是中文释义
+3. 玩家每次点击两张卡片翻开
+4. 如果英文和中文匹配正确，两张卡片消除（显示对勾动画后消失）
+5. 如果不匹配，1秒后翻回去
+6. 全部消除后显示"恭喜通关！"和用时
+7. 有重新开始按钮
+
+视觉要求：卡片使用翻转动画（3D CSS transform），匹配成功有星星特效，配色活泼适合小学生，卡片大小适中手机也能玩，顶部显示已匹配数/总数和计时器。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>RPG人物对话</h4>
+            <span class="scene-tag">场景22 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我制作一个RPG风格的人物对话网页（单个HTML文件，包含CSS和JS）。
+
+角色设定：
+- 对话角色：李白（唐代诗人）
+- 学生角色：现代小学生
+- 场景：月下饮酒
+
+对话内容要求：
+1. 开场：李白自我介绍，用诗意的语言
+2. 学生可以选择3个问题方向：
+   a. "李白先生，您为什么写这么多关于月亮的诗？"
+   b. "请告诉我《静夜思》的创作故事"
+   c. "您在唐朝的生活是怎样的？"
+3. 每个问题有2-3轮深度对话
+4. 对话中穿插李白的诗句
+5. 结尾李白给学生一句鼓励的话
+
+界面要求：RPG游戏风格的对话框，左侧显示李白头像（用CSS绘制的简约头像），右侧显示学生选项按钮，对话打字机效果（逐字显示），背景是月夜的渐变色，适合小学生使用。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>知识归类收纳游戏</h4>
+            <span class="scene-tag">场景23 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我制作一个知识归类收纳游戏网页（单个HTML文件，包含CSS和JS）。
+
+主题：动物分类（哺乳动物、鸟类、爬行动物、鱼类）
+
+知识卡片（共16张）：
+- 哺乳动物：老虎、海豚、蝙蝠、袋鼠
+- 鸟类：企鹅、老鹰、鸵鸟、鹦鹉
+- 爬行动物：鳄鱼、乌龟、蛇、变色龙
+- 鱼类：鲨鱼、金鱼、小丑鱼、河豚
+
+游戏规则：
+1. 顶部显示4个分类框（不同颜色）
+2. 下方显示16张知识卡片（随机排列）
+3. 学生拖拽卡片到正确的分类框中
+4. 放对了：卡片进入框中，显示✓
+5. 放错了：卡片弹回原位，抖动提示
+6. 全部分类完成后显示成绩</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>点名网页</h4>
+            <span class="scene-tag">场景25 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我制作一个课堂随机点名网页（单个HTML文件，包含CSS和JS）。
+
+学生名单：张三, 李四, 王五, 赵六, 陈七, 周八, 吴九, 郑十, 刘一, 孙二
+
+功能要求：
+1. 页面中央显示一个大的名字展示区域
+2. 下方有一个"开始点名"按钮
+3. 点击按钮后，名字快速滚动切换（像老虎机一样）
+4. 3秒后停止，显示被选中的学生姓名
+5. 停止时有放大+弹跳动画效果
+6. 已被点名的学生不再参与下一轮
+7. 全部点完后显示"所有同学都已点名！"
+8. 有"重置"按钮可以重新开始
+
+视觉要求：大字号显示名字，清晰醒目。滚动时有模糊效果。选中时有彩色粒子庆祝特效。背景是教室黑板风格（深绿色）。适合投影到大屏幕使用。</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-card-header">
+            <h4>知识竞答小游戏</h4>
+            <span class="scene-tag">场景26 · DeepSeek</span>
+          </div>
+          <div class="prompt-card-body">
+            <div class="prompt-text">请帮我制作一个知识竞答小游戏网页（单个HTML文件，包含CSS和JS）。
+
+主题：小学四年级数学·运算定律
+
+游戏规则：
+1. 开始界面：标题 + 输入姓名 + 开始按钮
+2. 每题15秒倒计时，倒计时结束自动进入下一题
+3. 答对+10分，答错不扣分
+4. 实时显示当前分数和进度（第几题/共几题）
+5. 答题后立即显示对错，1秒后进入下一题
+6. 结束后显示总分、正确率、答题用时
+7. 有"再来一次"按钮
+
+视觉要求：答题界面清晰，选项用A/B/C/D按钮。倒计时用圆形进度条显示。答对绿色特效，答错红色抖动。适合投影使用。
+
+题目（10道选择题）：
+1. 25×4=？ A.90 B.100 C.110 D.120（答案B）
+2. 125×8=？ A.900 B.1000 C.1100 D.1200（答案B）
+3. 36+64=？ A.90 B.100 C.110 D.120（答案B）
+4. 25×(4+8)=？ A.300 B.200 C.250 D.350（答案A）
+5. 99×7=？ A.693 B.700 C.694 D.707（答案A）
+6. 45+55+120=？ A.210 B.220 C.230 D.200（答案B）
+7. 102×5=？ A.510 B.500 C.520 D.515（答案A）
+8. 25×32=？ A.800 B.750 C.850 D.900（答案A）
+9. 98+45=？ A.143 B.145 C.140 D.142（答案A）
+10. 99+99+99=？ A.297 B.300 C.290 D.295（答案A）</div>
+            <button class="copy-btn" onclick="copyToClipboard(this.previousElementSibling.textContent, this)">📋 复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-results">😔 没有找到匹配的提示词，试试其他关键词吧</div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html">首页</a>
+      <a href="courses.html">课程总览</a>
+      <a href="prompts.html">提示词库</a>
+      <a href="tools.html">工具推荐</a>
+    </div>
+    <p>© 2026 AI赋能教学大师课 · 让每位教师都拥有AI超能力</p>
+  </div>
+</footer>
+<button class="back-to-top">↑</button>
+<script src="js/main.js"></script>
+<!-- 激活码弹窗 -->
+<div id="unlockModal" class="unlock-modal" style="display:none;">
+  <div class="unlock-modal-overlay" onclick="closeUnlockModal()"></div>
+  <div class="unlock-modal-content">
+    <button class="unlock-modal-close" onclick="closeUnlockModal()">✕</button>
+    <div class="unlock-modal-icon">🔓</div>
+    <h2 class="unlock-modal-title">输入激活码解锁全部内容</h2>
+    <p class="unlock-modal-desc">输入您购买的激活码，即可解锁全部27个教学场景和完整提示词库</p>
+    <input type="text" id="activateCodeInput" class="unlock-input" placeholder="请输入激活码，如 TEACH-8A3K" maxlength="10">
+    <div id="activateError" class="unlock-error" style="display:none;"></div>
+    <button id="activateBtn" class="unlock-btn" onclick="submitActivation()">🚀 立即解锁</button>
+    <div class="unlock-modal-footer">
+      <p>💡 没有激活码？扫码或搜索微信号添加好友购买</p>
+      <div class="wechat-info">
+        <img src="assets/wechat-qr.jpg" alt="微信二维码" class="wechat-qr">
+        <p>微信号：<strong>ziqian9991</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/unlock.js"></script>
+</body>
+</html>
